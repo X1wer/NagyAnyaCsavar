@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon for Android 7.x (no adaptive icons yet): the same bolt on a round blue background. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FF1D3B5A"
+        android:pathData="M54,4a50,50 0,1 1,0 100a50,50 0,1 1,0 -100z" />
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="1.25" android:scaleY="1.25">
+        <!-- shaft with thread -->
+        <path
+            android:fillColor="#FFC3CDD3"
+            android:strokeColor="#FF1B1B1B"
+            android:strokeWidth="1.6"
+            android:pathData="M49,28a2,2 0,0 1,2 -2h6a2,2 0,0 1,2 2v48h-10z" />
+        <path
+            android:strokeColor="#FF6F7E88"
+            android:strokeWidth="1.2"
+            android:pathData="M49.8,29l8.4,-2M49.8,32.5l8.4,-2" />
+        <!-- head -->
+        <path
+            android:fillColor="#FF8FA0AA"
+            android:strokeColor="#FF1B1B1B"
+            android:strokeWidth="1.6"
+            android:pathData="M38,74h32a2,2 0,0 1,2 2v4a2,2 0,0 1,-2 2h-32a2,2 0,0 1,-2 -2v-4a2,2 0,0 1,2 -2z" />
+        <path
+            android:strokeColor="#FF1B1B1B"
+            android:strokeWidth="1.2"
+            android:pathData="M45,74v8M63,74v8" />
+        <!-- red nut -->
+        <path
+            android:fillColor="#FFE53935"
+            android:strokeColor="#FF1B1B1B"
+            android:strokeWidth="1.6"
+            android:pathData="M37,61h34a3,3 0,0 1,3 3v6a3,3 0,0 1,-3 3h-34a3,3 0,0 1,-3 -3v-6a3,3 0,0 1,3 -3z" />
+        <path
+            android:strokeColor="#FF1B1B1B"
+            android:strokeWidth="1.2"
+            android:pathData="M43,61v12M65,61v12" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M54,63.2a3.8,3.8 0,1 1,0 7.6a3.8,3.8 0,1 1,0 -7.6z" />
+        <!-- yellow nut -->
+        <path
+            android:fillColor="#FFFFD600"
+            android:strokeColor="#FF1B1B1B"
+            android:strokeWidth="1.6"
+            android:pathData="M37,48h34a3,3 0,0 1,3 3v6a3,3 0,0 1,-3 3h-34a3,3 0,0 1,-3 -3v-6a3,3 0,0 1,3 -3z" />
+        <path
+            android:strokeColor="#FF1B1B1B"
+            android:strokeWidth="1.2"
+            android:pathData="M43,48v12M65,48v12" />
+        <path
+            android:fillColor="#FF1B1B1B"
+            android:pathData="M54,50.2l4.4,7.6h-8.8z" />
+        <!-- blue nut -->
+        <path
+            android:fillColor="#FF1E5BD8"
+            android:strokeColor="#FF1B1B1B"
+            android:strokeWidth="1.6"
+            android:pathData="M37,35h34a3,3 0,0 1,3 3v6a3,3 0,0 1,-3 3h-34a3,3 0,0 1,-3 -3v-6a3,3 0,0 1,3 -3z" />
+        <path
+            android:strokeColor="#FF1B1B1B"
+            android:strokeWidth="1.2"
+            android:pathData="M43,35v12M65,35v12" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M50.6,37.6h6.8v6.8h-6.8z" />
+    </group>
+</vector>

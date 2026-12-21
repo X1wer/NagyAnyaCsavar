@@ -1,0 +1,72 @@
+# NagyAnyaCsavar
+
+[Magyar változat](README.md)
+
+A nut-sorting puzzle for Android, **designed for people with poor eyesight and for grandparents**: large bolts
+and nuts that are easy to tap, strong contrast, a symbol for every colour, no time limit, and **every level can
+certainly be solved**. A sister game of [Mahjong Nagyi](https://github.com/X1wer/Mahjong-Nagyi).
+
+This is an original, free take on the well-known "nut sort" puzzle idea. Only the genre's mechanics are shared:
+the name, graphics, sounds, levels and interface are all its own.
+
+> **Download:** there is no release yet. Until then it can be built from source (see below).
+
+## How it plays
+
+Coloured nuts are mixed up on bolts. Tap a bolt: its top nut (together with the nuts of the same colour right
+under it) is lifted. Tap another bolt: the nuts go there if it is empty or its top nut has the same colour, as
+many as fit. The goal: every bolt holds only one colour. A full bolt of one colour is finished and gets a green
+tick.
+
+## Features
+
+- **Endless levels, generated procedurally.** The level number decides the dealing, so a level always looks the
+  same. Every dealing is checked by the built-in solver; only solvable ones are played.
+- **Slowly getting harder:** from 2 to 10 colours (3 to 12 bolts), later bolts five nuts tall. From level 35,
+  every fifth level is a tight one with a single empty bolt, where planning ahead matters.
+- **Colour-blind friendly:** 12 colours, each with its own symbol (dot, square, triangle, star, heart, diamond,
+  plus, cross, moon, ring, stripes, arrow). The symbols can be turned off; the help page lists every colour.
+- **Large pieces:** at most 12 bolts, at most 6 in a row; the board always fills the screen and a bolt's whole
+  column can be tapped.
+- **Undo** (unlimited), **Restart** (can be undone too), **Hint**: the solver lifts the right nut and shows with a
+  flashing arrow where it goes.
+- **Dead-end warning:** after every move the game checks in the background whether the level can still be
+  solved, and if not, it says so and suggests going back.
+- After lifting, green arrows show where the nut can go (can be turned off). The lifted nut's colour and symbol
+  are also written out ("Lifted: 2 × red dot").
+- **Size:** Smaller / Normal / Larger texts and buttons. **Background:** blue, dark or light. Sounds and
+  vibration can be turned off.
+- With TalkBack every bolt is read out ("Bolt 3, from the bottom up: red dot, blue square").
+- Saves after every move and continues where it was left. The screen does not go dark during a level.
+- Hungarian and English interface (follows the phone's language; from Android 13 the app's language can also be
+  set on its own).
+- Fully offline: no internet access, ads, analytics, accounts or permission requests.
+
+## Requirements
+
+Android 7.0 (API 24) or newer. Portrait only. Tested on Android 9 and Android 17 emulators.
+
+## Building
+
+- JDK 21 (for example Android Studio's bundled JBR), Android SDK 37.
+- Tests and debug APK: `./gradlew testDebugUnitTest assembleDebug`
+- Release APK: `./gradlew assembleRelease` – signed only through the `RELEASE_KEYSTORE_FILE`,
+  `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD` environment variables;
+  without them the APK stays unsigned.
+- Regenerating the sound effects: `python tools/make_sounds.py`
+
+## Structure
+
+- `game/` – the rules (`Board.kt`), the solver (`Solver.kt`, a weighted A* search that can also prove a position
+  hopeless), the levels and the generator (`Levels.kt`), saving (`SaveFormat.kt`). Plain Kotlin with JVM tests:
+  the solver is compared with a simple exhaustive search, and the first 80 levels are played to the end.
+- `ui/` – Jetpack Compose: the board's layout (`BoardGeometry.kt`) and drawing (`BoardView.kt`), the nuts and
+  symbols (`NutArt.kt`), the screens.
+- All graphics are drawn in code and the sounds are synthesised (`tools/make_sounds.py`); no outside images,
+  sounds or levels are included.
+
+The name is a Hungarian pun: *nagyanya* means grandmother, *anyacsavar* means a nut (as in nuts and bolts).
+
+## Licence
+
+The licence has not been chosen yet; it will be added before the public release.

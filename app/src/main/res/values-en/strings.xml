@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NagyAnyaCsavar</string>
+
+    <string name="level_n">Level %1$d</string>
+    <string name="play">Play</string>
+    <string name="continue_game">Continue</string>
+    <string name="levels">Levels</string>
+    <string name="settings">Settings</string>
+    <string name="help">How to play</string>
+    <string name="back">Back</string>
+    <string name="menu">Menu</string>
+    <string name="loading">Preparing the level…</string>
+
+    <string name="action_undo">Undo</string>
+    <string name="action_restart">Restart</string>
+    <string name="action_hint">Hint</string>
+
+    <string name="info_done">Bolts done: %1$d / %2$d</string>
+    <string name="info_lifted">Lifted: %1$d × %2$s. Tap where it should go!</string>
+    <string name="info_won">Every bolt is sorted!</string>
+    <string name="info_dead_end">This position can no longer be solved. Go back a step!</string>
+
+    <string name="msg_empty_source">There is no nut on this bolt.</string>
+    <string name="msg_source_done">This bolt is finished, no need to touch it.</string>
+    <string name="msg_target_full">This bolt is full.</string>
+    <string name="msg_wrong_color">Not here: the top nut has a different colour.</string>
+    <string name="msg_nothing_to_undo">Nothing to undo.</string>
+    <string name="msg_thinking">Thinking…</string>
+    <string name="msg_hint">Hint: put the lifted nut where the flashing arrow points!</string>
+    <string name="msg_hint_lost">This position can no longer be solved. Go back, or restart the level!</string>
+    <string name="msg_hint_unknown">I can\'t find a sure move right now. Try going back a step!</string>
+    <string name="msg_bolt_done">Well done! A bolt is finished.</string>
+    <string name="msg_restarted">You started over. Undo brings back where you were.</string>
+    <string name="msg_at_start">This is already the start of the level.</string>
+
+    <string name="win_title">Well done!</string>
+    <string name="win_text">Level %1$d complete!</string>
+    <string name="next_level">Next level</string>
+
+    <string name="level_locked">locked</string>
+    <string name="level_done">done</string>
+
+    <string name="size_title">Size of texts and buttons</string>
+    <string name="size_smaller">Smaller</string>
+    <string name="size_normal">Normal</string>
+    <string name="size_larger">Larger</string>
+    <string name="symbols_title">Symbols on the nuts</string>
+    <string name="symbols_desc">Besides its colour, every colour has its own symbol: dot, square, triangle, star…</string>
+    <string name="targets_title">Where can it go?</string>
+    <string name="targets_desc">After lifting, arrows show the bolts the nut can be put on.</string>
+    <string name="sound_title">Sounds</string>
+    <string name="vibration_title">Vibration</string>
+    <string name="background_title">Background</string>
+    <string name="bg_blue">Blue</string>
+    <string name="bg_dark">Dark</string>
+    <string name="bg_light">Light</string>
+
+    <string name="help_1">The coloured nuts on the bolts got mixed up. Sort them so that every bolt holds only one colour.</string>
+    <string name="help_2">Tap a bolt: its top nut is lifted and gets a yellow frame. Nuts of the same colour right under it come along.</string>
+    <string name="help_3">Then tap the bolt you want to put it on. It can go on an empty bolt, or on one whose top nut has the same colour. As many as fit go over.</string>
+    <string name="help_4">Changed your mind? Tap the same bolt again and the nut goes back down.</string>
+    <string name="help_5">When a bolt is full of nuts of one colour, it is finished and gets a green tick. When every bolt is finished, so is the level.</string>
+    <string name="help_6">Undo takes back the last move, as often as you like. Restart starts the level over, and that can be undone too. Hint lifts the right nut and shows with a flashing arrow where to put it.</string>
+    <string name="help_7">If a position can no longer be solved, the game tells you. Then go back a step. Every level can be solved, there is no time limit, and the game remembers where you are.</string>
+    <string name="help_8">From level 35, every fifth level is a tight one with only one empty bolt. It pays to think ahead there, but Undo helps there too.</string>
+    <string name="help_colors">Colours and symbols</string>
+
+    <string name="bolt_desc">Bolt %1$d, from the bottom up: %2$s</string>
+    <string name="bolt_empty">Bolt %1$d: empty</string>
+    <string name="bolt_state_done">finished</string>
+    <string name="bolt_state_lifted">lifted</string>
+    <string name="bolt_state_hint_target">put the lifted nuts here</string>
+    <string name="nut_name">%1$s %2$s</string>
+
+    <string name="color_red">red</string>
+    <string name="color_blue">blue</string>
+    <string name="color_yellow">yellow</string>
+    <string name="color_green">green</string>
+    <string name="color_orange">orange</string>
+    <string name="color_purple">purple</string>
+    <string name="color_light_blue">light blue</string>
+    <string name="color_pink">pink</string>
+    <string name="color_brown">brown</string>
+    <string name="color_white">white</string>
+    <string name="color_grey">grey</string>
+    <string name="color_lime">lime</string>
+
+    <string name="symbol_dot">dot</string>
+    <string name="symbol_square">square</string>
+    <string name="symbol_triangle">triangle</string>
+    <string name="symbol_star">star</string>
+    <string name="symbol_heart">heart</string>
+    <string name="symbol_diamond">diamond</string>
+    <string name="symbol_plus">plus</string>
+    <string name="symbol_cross">cross</string>
+    <string name="symbol_moon">moon</string>
+    <string name="symbol_ring">ring</string>
+    <string name="symbol_bars">stripes</string>
+    <string name="symbol_chevron">arrow</string>
+</resources>

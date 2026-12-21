@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NagyAnyaCsavar</string>
+
+    <string name="level_n">%1$d. szint</string>
+    <string name="play">Játék</string>
+    <string name="continue_game">Folytatás</string>
+    <string name="levels">Szintek</string>
+    <string name="settings">Beállítások</string>
+    <string name="help">Játékszabály</string>
+    <string name="back">Vissza</string>
+    <string name="menu">Menü</string>
+    <string name="loading">Készül a pálya…</string>
+
+    <string name="action_undo">Vissza</string>
+    <string name="action_restart">Újra</string>
+    <string name="action_hint">Súgó</string>
+
+    <string name="info_done">Kész csavarok: %1$d / %2$d</string>
+    <string name="info_lifted">Felemelve: %1$d %2$s. Koppints oda, ahová tennéd!</string>
+    <string name="info_won">Minden csavar rendben!</string>
+    <string name="info_dead_end">Ebből az állásból már nem lehet kirakni. Lépj vissza!</string>
+
+    <string name="msg_empty_source">Ezen a csavaron nincs anya.</string>
+    <string name="msg_source_done">Ez a csavar már kész, nem kell hozzányúlni.</string>
+    <string name="msg_target_full">Ez a csavar tele van.</string>
+    <string name="msg_wrong_color">Ide nem teheted: felül más színű anya van.</string>
+    <string name="msg_nothing_to_undo">Nincs mit visszavonni.</string>
+    <string name="msg_thinking">Gondolkodom…</string>
+    <string name="msg_hint">Súgó: tedd a felemelt anyát oda, ahová a villogó nyíl mutat!</string>
+    <string name="msg_hint_lost">Ebből az állásból már nem lehet kirakni. Lépj vissza, vagy kezdd újra!</string>
+    <string name="msg_hint_unknown">Most nem találok biztos lépést. Próbálj visszalépni!</string>
+    <string name="msg_bolt_done">Ügyes! Egy csavar kész.</string>
+    <string name="msg_restarted">Elölről kezdted. A Vissza gomb visszahozza az előző állást.</string>
+    <string name="msg_at_start">Ez már a pálya eleje.</string>
+
+    <string name="win_title">Ügyes vagy!</string>
+    <string name="win_text">%1$d. szint kész!</string>
+    <string name="next_level">Következő szint</string>
+
+    <string name="level_locked">zárolva</string>
+    <string name="level_done">kész</string>
+
+    <string name="size_title">Betűk és gombok mérete</string>
+    <string name="size_smaller">Kisebb</string>
+    <string name="size_normal">Normál</string>
+    <string name="size_larger">Nagyobb</string>
+    <string name="symbols_title">Jelek az anyákon</string>
+    <string name="symbols_desc">A színek mellett minden színnek saját jele van: pötty, négyzet, háromszög, csillag…</string>
+    <string name="targets_title">Hová tehetem?</string>
+    <string name="targets_desc">Felemelés után nyíl mutatja, melyik csavarra teheted az anyát.</string>
+    <string name="sound_title">Hangok</string>
+    <string name="vibration_title">Rezgés</string>
+    <string name="background_title">Háttér</string>
+    <string name="bg_blue">Kék</string>
+    <string name="bg_dark">Sötét</string>
+    <string name="bg_light">Világos</string>
+
+    <string name="help_1">A csavarokon összekeveredtek a színes anyák. Rakd szét őket úgy, hogy minden csavaron csak egyféle szín legyen.</string>
+    <string name="help_2">Koppints egy csavarra: a legfelső anyája felemelkedik, és sárga keretet kap. Ha alatta ugyanolyan színűek vannak, azok is vele jönnek.</string>
+    <string name="help_3">Utána koppints arra a csavarra, ahová tennéd. Oda teheted, ahol felül ugyanolyan színű anya van, vagy ami üres. Ahány elfér, annyi megy át.</string>
+    <string name="help_4">Ha meggondoltad magad, koppints még egyszer ugyanarra a csavarra: az anya visszaereszkedik.</string>
+    <string name="help_5">Amikor egy csavar megtelik egyforma anyákkal, kész: zöld pipát kap. Ha minden csavar kész, a szint is kész.</string>
+    <string name="help_6">Vissza: visszavonja az utolsó lépést, akárhányszor. Újra: elölről kezdi a szintet, de ezt is vissza lehet vonni. Súgó: felemeli a jó anyát, és villogó nyíllal megmutatja, hová tedd.</string>
+    <string name="help_7">Ha egy állásból már nem lehet kirakni a szintet, a játék szól. Ilyenkor lépj vissza. Minden szint megoldható, nincs időkorlát, és a játék megjegyzi, hol tartasz.</string>
+    <string name="help_8">A 35. szinttől minden ötödik szint szűkös: csak egy üres csavar van. Ott érdemes előre gondolkodni, de a Vissza gomb ott is segít.</string>
+    <string name="help_colors">Színek és jelek</string>
+
+    <string name="bolt_desc">%1$d. csavar, alulról felfelé: %2$s</string>
+    <string name="bolt_empty">%1$d. csavar: üres</string>
+    <string name="bolt_state_done">kész</string>
+    <string name="bolt_state_lifted">felemelve</string>
+    <string name="bolt_state_hint_target">ide tedd a felemelt anyát</string>
+    <string name="nut_name">%1$s %2$s</string>
+
+    <string name="color_red">piros</string>
+    <string name="color_blue">kék</string>
+    <string name="color_yellow">sárga</string>
+    <string name="color_green">zöld</string>
+    <string name="color_orange">narancs</string>
+    <string name="color_purple">lila</string>
+    <string name="color_light_blue">világoskék</string>
+    <string name="color_pink">rózsaszín</string>
+    <string name="color_brown">barna</string>
+    <string name="color_white">fehér</string>
+    <string name="color_grey">szürke</string>
+    <string name="color_lime">citromzöld</string>
+
+    <string name="symbol_dot">pötty</string>
+    <string name="symbol_square">négyzet</string>
+    <string name="symbol_triangle">háromszög</string>
+    <string name="symbol_star">csillag</string>
+    <string name="symbol_heart">szív</string>
+    <string name="symbol_diamond">rombusz</string>
+    <string name="symbol_plus">plusz</string>
+    <string name="symbol_cross">iksz</string>
+    <string name="symbol_moon">hold</string>
+    <string name="symbol_ring">gyűrű</string>
+    <string name="symbol_bars">csíkok</string>
+    <string name="symbol_chevron">nyíl</string>
+</resources>
