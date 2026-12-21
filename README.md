@@ -9,7 +9,10 @@ biztosan megoldható**. A [Mahjong Nagyi](https://github.com/X1wer/Mahjong-Nagyi
 Ez egy saját, ingyenes megvalósítás a közismert „anyacsavar-szortírozós” játékötletre. Csak a műfaj mechanikája
 közös: a név, a grafika, a hangok, a pályák és a felület mind saját.
 
-> **Letöltés:** a játéknak még nincs kiadása. Addig a forrásból fordítható (lásd lent).
+> **Letöltés:** az aláírt APK a [kiadások oldalán](https://github.com/X1wer/NagyAnyaCsavar/releases/latest)
+> érhető el (`NagyAnyaCsavar-<verzió>.apk`). A [RepoShelf](https://github.com/X1wer/reposhelf) alkalmazás
+> katalógusába is felkerül, onnan telepíthető és frissíthető. A GitHub Actions csak tesztel és **debug APK-t**
+> készít; a kiadás aláírása a repón kívül történik (a kulcs soha nem kerül ide).
 
 ## A játék
 
@@ -47,6 +50,19 @@ A tele, egyszínű csavar kész, és zöld pipát kap.
 
 Android 7.0 (API 24) vagy újabb. Álló helyzetben fut. Kipróbálva Android 9 és Android 17 emulátoron.
 
+## Telepítés
+
+1. Töltsd le a `NagyAnyaCsavar-<verzió>.apk` fájlt a
+   [kiadások oldaláról](https://github.com/X1wer/NagyAnyaCsavar/releases/latest), vagy telepítsd a
+   [RepoShelf](https://github.com/X1wer/reposhelf) alkalmazásból.
+2. Nyisd meg a telefonon. Ha kéri, engedélyezd az „Ismeretlen alkalmazások telepítése” lehetőséget annak az
+   alkalmazásnak, amelyikkel megnyitottad.
+3. Az ikon felirata: **NagyAnyaCsavar**.
+
+Az APK ellenőrzése: a kiadás mellett lévő `SHA256SUMS` fájl tartalmazza az ujjlenyomatát.
+Az aláíró tanúsítvány SHA-256 ujjlenyomata:
+`7c2d5cd3f7d736a05a55eb1ee14d0d503c72d091bada15b29ac92272638633fe`
+
 ## Fordítás
 
 - JDK 21 (pl. az Android Studio beépített JBR-je), Android SDK 37.
@@ -71,4 +87,4 @@ A név szójáték: *nagyanya* + *anyacsavar*.
 
 ## Licenc
 
-A licenc még nincs kiválasztva; a nyilvános kiadás előtt kerül ide.
+[GPL-3.0](LICENSE). A grafika és a hangok saját készítésűek, a forráskód részei.

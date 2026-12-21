@@ -9,7 +9,10 @@ certainly be solved**. A sister game of [Mahjong Nagyi](https://github.com/X1wer
 This is an original, free take on the well-known "nut sort" puzzle idea. Only the genre's mechanics are shared:
 the name, graphics, sounds, levels and interface are all its own.
 
-> **Download:** there is no release yet. Until then it can be built from source (see below).
+> **Download:** the signed APK is on the [releases page](https://github.com/X1wer/NagyAnyaCsavar/releases/latest)
+> (`NagyAnyaCsavar-<version>.apk`). It is also being added to the catalogue of the
+> [RepoShelf](https://github.com/X1wer/reposhelf) app, which can install and update it. GitHub Actions only tests
+> and builds a **debug APK**; releases are signed outside the repository (the key never comes here).
 
 ## How it plays
 
@@ -46,6 +49,18 @@ tick.
 
 Android 7.0 (API 24) or newer. Portrait only. Tested on Android 9 and Android 17 emulators.
 
+## Installing
+
+1. Download `NagyAnyaCsavar-<version>.apk` from the
+   [releases page](https://github.com/X1wer/NagyAnyaCsavar/releases/latest), or install it from the
+   [RepoShelf](https://github.com/X1wer/reposhelf) app.
+2. Open it on the phone. If asked, allow "Install unknown apps" for the app you opened it with.
+3. The icon's label is **NagyAnyaCsavar**.
+
+Checking the APK: the `SHA256SUMS` file next to the release holds its fingerprint.
+The SHA-256 fingerprint of the signing certificate:
+`7c2d5cd3f7d736a05a55eb1ee14d0d503c72d091bada15b29ac92272638633fe`
+
 ## Building
 
 - JDK 21 (for example Android Studio's bundled JBR), Android SDK 37.
@@ -69,4 +84,4 @@ The name is a Hungarian pun: *nagyanya* means grandmother, *anyacsavar* means a 
 
 ## Licence
 
-The licence has not been chosen yet; it will be added before the public release.
+[GPL-3.0](LICENSE). The graphics and sounds are original and part of the source code.
