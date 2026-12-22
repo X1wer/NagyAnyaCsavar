@@ -12,6 +12,9 @@ interface LevelGate {
 
     fun freeLeftToday(): Int
 
+    /** An earlier purchase is not settled yet: no new one starts until Sétapont tells what became of it. */
+    val hasPendingPurchase: Boolean
+
     /** Opens the next locked level with today's free allowance; false if none is left today. */
     fun openFreeLevel(): Boolean
 
@@ -42,6 +45,9 @@ sealed interface Access {
     /** Nothing free is left today and Sétapont is not there: no more new levels today. */
     data object NoMoreToday : Access
 
+    /** Sétapont cannot be reached while an earlier purchase is still unsettled: try again a little later. */
+    data object PendingPurchase : Access
+
     /** Sétapont is there, but there is no point to spend yet. */
     data class NotEnoughPoints(val stepsToNextPoint: Int) : Access
 
@@ -60,7 +66,10 @@ sealed interface Purchase {
     /** Sétapont is not there, or refused the game. Nothing was taken. */
     data object Unavailable : Purchase
 
-    /** The call broke off, the outcome is unknown: the purchase stays pending and is never booked twice. */
+    /**
+     * The purchase (this one, or an earlier one still pending) cannot be settled now: Sétapont is not reachable or
+     * the call broke off. It stays pending, is never booked twice, and is settled at the next try.
+     */
     data object TryLater : Purchase
 
     /** A program error (a bad request); nothing was taken. */
@@ -96,7 +105,8 @@ class Unlocker(private val gate: LevelGate) {
             level != next -> Access.NotNext
             gate.openFreeLevel() -> Access.Free(gate.freeLeftToday())
             else -> {
-                val status = gate.status() ?: return Access.NoMoreToday
+                val status = gate.status()
+                    ?: return if (gate.hasPendingPurchase) Access.PendingPurchase else Access.NoMoreToday
                 if (status.balance < 1) {
                     Access.NotEnoughPoints(status.stepsToNextPoint.coerceAtLeast(0))
                 } else {
@@ -107,7 +117,11 @@ class Unlocker(private val gate: LevelGate) {
     }
 
     /** Blocking. Only after the player said yes to [Access.Ask]. */
-    fun buy(): Purchase = purchase(gate.buyLevels())
+    fun buy(): Purchase {
+        val outcome = purchase(gate.buyLevels())
+        // Whatever the answer, while a purchase is still pending the point may be spent already: "try later".
+        return if (outcome !is Purchase.Opened && gate.hasPendingPurchase) Purchase.TryLater else outcome
+    }
 
     private fun purchase(r: SetapontClient.Spend): Purchase = when (r.result) {
         SetapontClient.Result.OK, SetapontClient.Result.ALREADY_DONE ->

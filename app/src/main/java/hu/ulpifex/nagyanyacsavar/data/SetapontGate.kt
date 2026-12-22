@@ -17,6 +17,8 @@ class SetapontGate(context: Context, prefsName: String = PREFS) : LevelGate {
 
     override fun freeLeftToday(): Int = gate.freeLeftToday()
 
+    override val hasPendingPurchase: Boolean get() = gate.hasPendingPurchase
+
     override fun openFreeLevel(): Boolean = gate.openFreeLevel()
 
     override fun status(): SetapontClient.Status? = client.status()

@@ -95,6 +95,34 @@ class SetapontPointsTest {
         assertEquals(Access.Open, unlocker.access(45))
     }
 
+    @Test
+    fun aBookedPurchaseIsKeptWhileSetapontIsAway() {
+        val prefsName = "test_gate_away"
+        val unlocker = freshUnlocker(prefsName)
+        unlocker.start(80)
+        drain()
+        gift(1)
+        val booked = UUID.randomUUID().toString()
+        assertEquals(Result.OK, client.spendForLevels(booked, 81).result)
+        context.getSharedPreferences(prefsName, Context.MODE_PRIVATE).edit().putString("pendingId", booked).commit()
+        try {
+            // Sétapont is away (for example being updated) at the next start and at the next Yes.
+            shell("pm disable-user --user 0 ${SetapontClient.PACKAGE}")
+            val restarted = Unlocker(SetapontGate(context, prefsName))
+            assertNull(restarted.start(80))
+            assertEquals(80, restarted.unlockedUpTo)
+            assertEquals(Purchase.TryLater, restarted.buy())
+            assertEquals(80, restarted.unlockedUpTo)
+        } finally {
+            shell("pm enable ${SetapontClient.PACKAGE}")
+        }
+        // Back again: the booked purchase opens its levels, and no second point is taken.
+        val back = Unlocker(SetapontGate(context, prefsName))
+        assertEquals(Purchase.Opened(81, 90, 0), back.start(80))
+        assertEquals(90, back.unlockedUpTo)
+        assertEquals(0, balance())
+    }
+
     /**
      * Not a check: leaves the GAME's own gate in the state of a purchase interrupted after Sétapont booked it, so
      * that the next start of the game can be watched settling it (once, without a second point). Runs only with

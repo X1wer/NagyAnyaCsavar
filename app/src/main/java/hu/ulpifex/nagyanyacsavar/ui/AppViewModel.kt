@@ -215,6 +215,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     show(MessageKind.FREE_LEVEL, access.leftToday)
                 }
                 Access.NoMoreToday -> unlock = UnlockPrompt.NoMoreToday
+                Access.PendingPurchase -> unlock = UnlockPrompt.Failed(Purchase.TryLater)
                 is Access.NotEnoughPoints -> unlock = UnlockPrompt.NotEnoughPoints(access.stepsToNextPoint)
                 is Access.Ask -> unlock = UnlockPrompt.Ask(level, access.first, access.last, access.balance)
             }

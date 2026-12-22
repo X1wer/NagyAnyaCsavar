@@ -81,7 +81,7 @@
     </plurals>
     <string name="unlock_points_none">Több pontod most nincs.</string>
     <string name="unlock_unavailable">A Sétapont most nem érhető el.</string>
-    <string name="unlock_try_later">A Sétapont most nem válaszolt. Próbáld újra egy kicsit később. Egy vásárlásért sosem von le kétszer pontot.</string>
+    <string name="unlock_try_later">A Sétapont most nem érhető el. Próbáld újra egy kicsit később.</string>
     <string name="unlock_failed">Ez most nem sikerült. Próbáld újra később.</string>
 
     <string name="size_title">Betűk és gombok mérete</string>

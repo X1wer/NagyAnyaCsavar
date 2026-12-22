@@ -4,11 +4,13 @@ import hu.ulpifex.setapont.client.SetapontClient
 import hu.ulpifex.setapont.client.SetapontClient.Result
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * A gate that keeps Sétapont's contract (INTEGRACIO.md in the Sétapont repository): two free levels a day,
- * one point = [levelsPerPoint] levels, a purchase id booked only once.
+ * A gate that keeps Sétapont's contract (INTEGRACIO.md in the Sétapont repository, client version 3): two free
+ * levels a day, one point = [levelsPerPoint] levels, a purchase id booked only once, a pending purchase kept until
+ * Sétapont gives a definite answer about it.
  */
 private class FakeGate(
     var unlocked: Int = 1,
@@ -33,6 +35,8 @@ private class FakeGate(
         private set
 
     override val unlockedUpTo get() = unlocked
+
+    override val hasPendingPurchase get() = pendingBooked != null
 
     private fun usedToday() = if (freeDay == day) freeUsed else 0
 
@@ -71,6 +75,8 @@ private class FakeGate(
 
     override fun recoverPending(): SetapontClient.Spend? {
         val booked = pendingBooked ?: return null
+        // Sétapont is away (being updated, disabled): no definite answer, the purchase stays pending.
+        if (!installed) return SetapontClient.Spend(Result.NOT_INSTALLED, 0, 0, 0)
         pendingBooked = null
         unlocked = maxOf(unlocked, booked.lastLevel)
         return booked
@@ -200,6 +206,34 @@ class UnlockerTest {
         assertEquals(50, gate.unlocked)
         assertEquals(1, gate.spends)
         assertNull(Unlocker(gate).start(40))
+    }
+
+    @Test
+    fun aBookedPurchaseSurvivesWhileSetapontIsAway() {
+        val gate = FakeGate(unlocked = 40, installed = true, balance = 2)
+        val unlocker = Unlocker(gate)
+        gate.loseNextAnswer = true
+        assertEquals(Purchase.TryLater, unlocker.buy())
+        assertEquals(1, gate.balance)
+        // The next start comes while Sétapont is being updated: nothing is opened, nothing is forgotten.
+        gate.installed = false
+        gate.day++ // a new day, so that the free levels do not hide the case
+        assertNull(Unlocker(gate).start(40))
+        assertTrue(gate.hasPendingPurchase)
+        unlocker.access(41)
+        unlocker.access(42)
+        // No free level left and Sétapont still away: "try again a little later", not "no more today".
+        assertEquals(Access.PendingPurchase, unlocker.access(43))
+        assertEquals(Purchase.TryLater, unlocker.buy())
+        assertEquals(1, gate.spends)
+        // Sétapont is back: the earlier purchase opens its levels, still without a new point.
+        gate.installed = true
+        val reopened = unlocker.buy()
+        assertTrue(reopened.toString(), reopened is Purchase.Opened)
+        assertEquals(1, gate.balance)
+        assertEquals(1, gate.spends)
+        assertTrue(!gate.hasPendingPurchase)
+        assertEquals(50, unlocker.unlockedUpTo) // the booked 41–50 (the free 41 and 42 fall inside it)
     }
 
     @Test

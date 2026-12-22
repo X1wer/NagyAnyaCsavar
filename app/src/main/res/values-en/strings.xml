@@ -81,7 +81,7 @@
     </plurals>
     <string name="unlock_points_none">No points left now.</string>
     <string name="unlock_unavailable">Walk Points can\'t be reached right now.</string>
-    <string name="unlock_try_later">Walk Points did not answer. Please try again a little later. It never takes a point twice for one purchase.</string>
+    <string name="unlock_try_later">Walk Points can\'t be reached right now. Please try again a little later.</string>
     <string name="unlock_failed">That did not work now. Please try again later.</string>
 
     <string name="size_title">Size of texts and buttons</string>
