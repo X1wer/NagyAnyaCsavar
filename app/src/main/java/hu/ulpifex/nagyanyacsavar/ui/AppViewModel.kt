@@ -143,7 +143,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             checkDeadEnd()
         }
         // Until the start below has run, the gate may not know yet the levels 1.0.0 had opened.
-        val openBefore = maxOf(store.unlockedBeforePoints, saved?.level ?: 1)
+        val openBefore = Unlocker.openAtFirstStart(maxOf(store.unlockedBeforePoints, saved?.level ?: 1))
         unlocked = maxOf(unlocker.unlockedUpTo, openBefore)
         freeLeft = unlocker.freeLeftToday()
         startJob = viewModelScope.launch {

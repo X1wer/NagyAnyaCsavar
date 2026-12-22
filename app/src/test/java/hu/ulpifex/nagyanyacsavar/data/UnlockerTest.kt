@@ -98,10 +98,28 @@ class UnlockerTest {
         assertEquals(37, unlocker.unlockedUpTo)
         unlocker.start(50) // a later start must not open anything for free
         assertEquals(37, unlocker.unlockedUpTo)
-        // A brand-new player starts with level 1.
-        val fresh = Unlocker(FakeGate())
+    }
+
+    @Test
+    fun theFirstStartLeavesAtLeastTenLevelsOpen() {
+        // A brand-new player: 1–10 are open, the 11th takes one of today's free ones.
+        val gate = FakeGate()
+        val fresh = Unlocker(gate)
         fresh.start(1)
-        assertEquals(1, fresh.unlockedUpTo)
+        assertEquals(10, fresh.unlockedUpTo)
+        assertEquals(Access.Open, fresh.access(10))
+        assertEquals(2, fresh.freeLeftToday())
+        assertEquals(Access.Free(1), fresh.access(11))
+        assertEquals(Access.Free(0), fresh.access(12))
+        assertEquals(Access.NoMoreToday, fresh.access(13))
+        fresh.start(1) // later starts give nothing more
+        assertEquals(12, fresh.unlockedUpTo)
+        // Somebody who had reached level 3 in 1.0.0 goes on with ten, too; further ones keep what they had.
+        for ((before, open) in listOf(3 to 10, 10 to 10, 11 to 11, 37 to 37)) {
+            val upgraded = Unlocker(FakeGate())
+            upgraded.start(before)
+            assertEquals("reached $before", open, upgraded.unlockedUpTo)
+        }
     }
 
     @Test

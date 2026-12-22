@@ -93,7 +93,7 @@ class Unlocker(private val gate: LevelGate) {
      * interrupted purchase. Returns the levels such a purchase opened just now, if any.
      */
     fun start(highestOpenBefore: Int): Purchase.Opened? {
-        gate.adoptOpenLevelsOnce(highestOpenBefore.coerceAtLeast(1))
+        gate.adoptOpenLevelsOnce(openAtFirstStart(highestOpenBefore))
         return gate.recoverPending()?.let(::purchase) as? Purchase.Opened
     }
 
@@ -135,6 +135,12 @@ class Unlocker(private val gate: LevelGate) {
     companion object {
         /** New levels that open for free every day, in this game (the user's rule). */
         const val FREE_PER_DAY = 2
+
+        /** The first start of 1.1.0 leaves at least this many levels open (the user's rule; they are easy ones). */
+        const val FIRST_OPEN_LEVELS = 10
+
+        /** The highest open level after the first start: what was reached in 1.0.0, but at least the first ten. */
+        fun openAtFirstStart(highestOpenBefore: Int): Int = maxOf(highestOpenBefore, FIRST_OPEN_LEVELS)
 
         /**
          * The level the big Play button offers: the first one not finished yet, or the first locked one when

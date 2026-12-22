@@ -107,7 +107,7 @@
     <string name="help_6">Undo takes back the last move, as often as you like. Restart starts the level over, and that can be undone too. Hint lifts the right nut and shows with a flashing arrow where to put it.</string>
     <string name="help_7">If a position can no longer be solved, the game tells you. Then go back a step. Every level can be solved, there is no time limit, and the game remembers where you are.</string>
     <string name="help_8">From level 35, every fifth level is a tight one with only one empty bolt. It pays to think ahead there, but Undo helps there too.</string>
-    <string name="help_9">Every day you can open 2 new levels for free. More open with the Walk Points step counter: you collect points while walking, and one point opens the next 10 levels. The game always asks before it uses a point. You can play the finished levels again for free at any time.</string>
+    <string name="help_9">The first 10 levels are open. After that you can open 2 new levels for free every day. More open with the Walk Points step counter: you collect points while walking, and one point opens the next 10 levels. The game always asks before it uses a point. You can play the finished levels again for free at any time.</string>
     <string name="help_colors">Colours and symbols</string>
 
     <string name="bolt_desc">Bolt %1$d, from the bottom up: %2$s</string>

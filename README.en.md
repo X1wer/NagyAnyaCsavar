@@ -33,11 +33,11 @@ tick.
   column can be tapped.
 - **Undo** (unlimited), **Restart** (can be undone too), **Hint**: the solver lifts the right nut and shows with a
   flashing arrow where it goes. All of them free.
-- **New levels by walking (from 1.1.0):** every day 2 new levels open for free. More open with the points of the
-  [Sétapont](https://github.com/X1wer/Setapont) (Walk Points) step counter: 1000 steps = 1 point, 1 point = the
-  next 10 levels. The game spends a point only after a big Yes / No question; without Sétapont only the 2 free
-  levels a day open. The levels already reached stay open, and finished levels can always be played again for
-  free.
+- **New levels by walking (from 1.1.0):** the first 10 levels are open, and every day 2 new ones open for free.
+  More open with the points of the [Sétapont](https://github.com/X1wer/Setapont) (Walk Points) step counter:
+  1000 steps = 1 point, 1 point = the next 10 levels. The game spends a point only after a big Yes / No question;
+  without Sétapont only the 2 free levels a day open. The levels already reached stay open, and finished levels
+  can always be played again for free.
 - **Dead-end warning:** after every move the game checks in the background whether the level can still be
   solved, and if not, it says so and suggests going back.
 - After lifting, green arrows show where the nut can go (can be turned off). The lifted nut's colour and symbol

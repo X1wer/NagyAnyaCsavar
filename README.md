@@ -34,11 +34,11 @@ A tele, egyszínű csavar kész, és zöld pipát kap.
   csavar egész oszlopa megérinthető.
 - **Vissza** (korlátlan), **Újra** (ez is visszavonható), **Súgó**: a megoldó felemeli a jó anyát, és villogó
   nyíllal mutatja, hová tedd. Mind ingyenes.
-- **Új szintek sétával (1.1.0-tól):** naponta 2 új szint ingyen nyílik. Továbbiakat a
-  [Sétapont](https://github.com/X1wer/Setapont) lépésszámláló pontjaival lehet megnyitni: 1000 lépés = 1 pont,
-  1 pont = a következő 10 szint. Pontot a játék csak egy nagy Igen/Nem kérdés után használ fel; Sétapont nélkül
-  csak a napi 2 ingyenes szint nyílik. A már elért szintek nyitva maradnak, a kész szinteket bármikor ingyen újra
-  lehet játszani.
+- **Új szintek sétával (1.1.0-tól):** az első 10 szint nyitva van, utána naponta 2 új szint ingyen nyílik.
+  Továbbiakat a [Sétapont](https://github.com/X1wer/Setapont) lépésszámláló pontjaival lehet megnyitni:
+  1000 lépés = 1 pont, 1 pont = a következő 10 szint. Pontot a játék csak egy nagy Igen/Nem kérdés után használ
+  fel; Sétapont nélkül csak a napi 2 ingyenes szint nyílik. A már elért szintek nyitva maradnak, a kész szinteket
+  bármikor ingyen újra lehet játszani.
 - **Zsákutca-jelzés:** minden lépés után a háttérben megnézi, kirakható-e még a szint; ha nem, szól, hogy lépj
   vissza.
 - Felemeléskor zöld nyíl mutatja, hová teheted az anyát (kikapcsolható). A felemelt anya színe és jele

@@ -107,7 +107,7 @@
     <string name="help_6">Vissza: visszavonja az utolsó lépést, akárhányszor. Újra: elölről kezdi a szintet, de ezt is vissza lehet vonni. Súgó: felemeli a jó anyát, és villogó nyíllal megmutatja, hová tedd.</string>
     <string name="help_7">Ha egy állásból már nem lehet kirakni a szintet, a játék szól. Ilyenkor lépj vissza. Minden szint megoldható, nincs időkorlát, és a játék megjegyzi, hol tartasz.</string>
     <string name="help_8">A 35. szinttől minden ötödik szint szűkös: csak egy üres csavar van. Ott érdemes előre gondolkodni, de a Vissza gomb ott is segít.</string>
-    <string name="help_9">Naponta 2 új szintet ingyen megnyithatsz. Továbbiakat a Sétapont lépésszámlálóval: sétálás közben pontokat gyűjtesz, és egy pont a következő 10 szintet nyitja meg. A játék mindig megkérdezi, mielőtt pontot használna. A kész szinteket bármikor ingyen újra játszhatod.</string>
+    <string name="help_9">Az első 10 szint nyitva van. Utána naponta 2 új szintet ingyen megnyithatsz. Továbbiakat a Sétapont lépésszámlálóval: sétálás közben pontokat gyűjtesz, és egy pont a következő 10 szintet nyitja meg. A játék mindig megkérdezi, mielőtt pontot használna. A kész szinteket bármikor ingyen újra játszhatod.</string>
     <string name="help_colors">Színek és jelek</string>
 
     <string name="bolt_desc">%1$d. csavar, alulról felfelé: %2$s</string>
