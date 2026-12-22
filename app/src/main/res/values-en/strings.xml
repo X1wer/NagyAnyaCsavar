@@ -41,6 +41,49 @@
     <string name="level_locked">locked</string>
     <string name="level_done">done</string>
 
+    <!-- New levels: two free ones a day, beyond that Walk Points (Sétapont, the step counter) points. -->
+    <string name="level_openable">locked, tap to open it</string>
+    <plurals name="levels_free_left">
+        <item quantity="one">Today %d more new level can be opened for free.</item>
+        <item quantity="other">Today %d more new levels can be opened for free.</item>
+    </plurals>
+    <string name="levels_free_none">Today\'s free new levels are used up. More open with Walk Points points.</string>
+    <plurals name="msg_free_level">
+        <item quantity="one">A free new level. You have %d more free level today.</item>
+        <item quantity="other">A free new level. You have %d more free levels today.</item>
+    </plurals>
+    <string name="msg_free_level_last">A free new level. That was today\'s last free level.</string>
+
+    <string name="unlock_title">New levels</string>
+    <string name="unlock_wait">One moment…</string>
+    <string name="unlock_ask">Open the next %1$d levels (%2$d–%3$d)?</string>
+    <string name="unlock_cost">It costs 1 point.</string>
+    <plurals name="unlock_balance">
+        <item quantity="one">You have %d point now.</item>
+        <item quantity="other">You have %d points now.</item>
+    </plurals>
+    <string name="unlock_yes">Yes, open them for 1 point</string>
+    <string name="unlock_no">No</string>
+    <string name="unlock_ok">OK</string>
+    <string name="unlock_no_more_today">Today\'s free levels are used up. Tomorrow there will be %1$d again.</string>
+    <string name="unlock_setapont_hint">With the Walk Points step counter you can open more by walking.</string>
+    <string name="unlock_replay">Until then you can play the finished levels again at any time.</string>
+    <string name="unlock_not_enough">You don\'t have enough points.</string>
+    <plurals name="unlock_steps_to_next">
+        <item quantity="one">%1$s more step is needed for the next point.</item>
+        <item quantity="other">%1$s more steps are needed for the next point.</item>
+    </plurals>
+    <string name="unlock_open_setapont">Open Walk Points</string>
+    <string name="unlock_opened">Levels %1$d–%2$d are open.</string>
+    <plurals name="unlock_points_left">
+        <item quantity="one">%d point left.</item>
+        <item quantity="other">%d points left.</item>
+    </plurals>
+    <string name="unlock_points_none">No points left now.</string>
+    <string name="unlock_unavailable">Walk Points can\'t be reached right now.</string>
+    <string name="unlock_try_later">Walk Points did not answer. Please try again a little later. It never takes a point twice for one purchase.</string>
+    <string name="unlock_failed">That did not work now. Please try again later.</string>
+
     <string name="size_title">Size of texts and buttons</string>
     <string name="size_smaller">Smaller</string>
     <string name="size_normal">Normal</string>
@@ -64,6 +107,7 @@
     <string name="help_6">Undo takes back the last move, as often as you like. Restart starts the level over, and that can be undone too. Hint lifts the right nut and shows with a flashing arrow where to put it.</string>
     <string name="help_7">If a position can no longer be solved, the game tells you. Then go back a step. Every level can be solved, there is no time limit, and the game remembers where you are.</string>
     <string name="help_8">From level 35, every fifth level is a tight one with only one empty bolt. It pays to think ahead there, but Undo helps there too.</string>
+    <string name="help_9">Every day you can open 2 new levels for free. More open with the Walk Points step counter: you collect points while walking, and one point opens the next 10 levels. The game always asks before it uses a point. You can play the finished levels again for free at any time.</string>
     <string name="help_colors">Colours and symbols</string>
 
     <string name="bolt_desc">Bolt %1$d, from the bottom up: %2$s</string>

@@ -3,6 +3,12 @@
 
     <!-- No permissions at all: the game works offline and keeps its progress on the phone. -->
 
+    <!-- Sétapont, the step counter on the same phone: its points open new levels (Android 11+ needs this to see
+         it). The game only asks for the balance and, after a yes from the player, spends one point. -->
+    <queries>
+        <package android:name="hu.ulpifex.setapont" />
+    </queries>
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"

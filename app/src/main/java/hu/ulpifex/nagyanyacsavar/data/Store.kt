@@ -46,10 +46,12 @@ class Store(context: Context) {
         putBoolean(KEY_VIBRATION, settings.vibration)
     }
 
-    /** The highest level that may be played. */
-    var unlocked: Int
+    /**
+     * The highest level 1.0.0 let the player play (it opened the next level after each win). Since 1.1.0 the
+     * open levels are kept by [SetapontGate]; this is read only once, to keep those levels open.
+     */
+    val unlockedBeforePoints: Int
         get() = prefs.getInt(KEY_UNLOCKED, 1).coerceAtLeast(1)
-        set(value) = prefs.edit { putInt(KEY_UNLOCKED, value) }
 
     var completed: Set<Int>
         get() = prefs.getString(KEY_COMPLETED, "").orEmpty()

@@ -1,14 +1,20 @@
 package hu.ulpifex.nagyanyacsavar.ui
 
 import android.app.Application
+import android.content.Intent
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import hu.ulpifex.nagyanyacsavar.data.Access
+import hu.ulpifex.nagyanyacsavar.data.Purchase
+import hu.ulpifex.nagyanyacsavar.data.SetapontGate
 import hu.ulpifex.nagyanyacsavar.data.Settings
 import hu.ulpifex.nagyanyacsavar.data.Store
+import hu.ulpifex.nagyanyacsavar.data.Unlocker
 import hu.ulpifex.nagyanyacsavar.game.Board
 import hu.ulpifex.nagyanyacsavar.game.Generator
 import hu.ulpifex.nagyanyacsavar.game.MoveProblem
@@ -44,9 +50,36 @@ data class GameState(
 enum class MessageKind {
     EMPTY_SOURCE, SOURCE_DONE, TARGET_FULL, WRONG_COLOR, NOTHING_TO_UNDO,
     THINKING, HINT, HINT_LOST, HINT_UNKNOWN, BOLT_DONE, RESTARTED, AT_START,
+
+    /** args: free new levels left today. */
+    FREE_LEVEL,
+
+    /** args: first level, last level, points left. */
+    LEVELS_OPENED,
 }
 
-data class Message(val kind: MessageKind, val serial: Int)
+data class Message(val kind: MessageKind, val serial: Int, val args: List<Int> = emptyList())
+
+/** The panel about opening new levels, over any screen. */
+sealed interface UnlockPrompt {
+    /** Sétapont is being asked; nothing can be pressed for a moment. */
+    data object Waiting : UnlockPrompt
+
+    /** The big Yes / No question: open [first]–[last] for one point, then play [level]. */
+    data class Ask(val level: Int, val first: Int, val last: Int, val balance: Int) : UnlockPrompt
+
+    /** Nothing free is left today and Sétapont is not there. */
+    data object NoMoreToday : UnlockPrompt
+
+    /** Sétapont is there but has no point yet. */
+    data class NotEnoughPoints(val stepsToNextPoint: Int) : UnlockPrompt
+
+    /** Levels opened without starting one (an interrupted purchase settled at the start). */
+    data class Opened(val first: Int, val last: Int, val balance: Int) : UnlockPrompt
+
+    /** The purchase did not happen: [outcome] says why. */
+    data class Failed(val outcome: Purchase) : UnlockPrompt
+}
 
 sealed interface GameEvent {
     data object Lifted : GameEvent
@@ -57,12 +90,22 @@ sealed interface GameEvent {
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val store = Store(app)
     private val sounds = Sounds(app)
+    private val gate = SetapontGate(app)
+    private val unlocker = Unlocker(gate)
 
     var screen by mutableStateOf(Screen.HOME)
         private set
     var settings by mutableStateOf(store.loadSettings())
         private set
-    var unlocked by mutableIntStateOf(store.unlocked)
+    /** The highest open level. */
+    var unlocked by mutableIntStateOf(1)
+        private set
+
+    /** Free new levels left for today. */
+    var freeLeft by mutableIntStateOf(Unlocker.FREE_PER_DAY)
+        private set
+
+    var unlock by mutableStateOf<UnlockPrompt?>(null)
         private set
     var completed by mutableStateOf(store.completed)
         private set
@@ -82,26 +125,42 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private var levelJob: Job? = null
     private var hintJob: Job? = null
     private var checkJob: Job? = null
+    private var unlockJob: Job? = null
+
+    /** Keeps the levels reached before 1.1.0 and settles an interrupted purchase; everything that opens waits. */
+    private val startJob: Job
 
     private val _events = MutableSharedFlow<GameEvent>(extraBufferCapacity = 16)
     val events: SharedFlow<GameEvent> get() = _events
 
     init {
         sounds.enabled = settings.sound
-        store.loadGame()?.let { saved ->
-            game = GameState(saved.level, saved.initial, saved.current)
-            history += saved.history
+        val saved = store.loadGame()
+        saved?.let {
+            game = GameState(it.level, it.initial, it.current)
+            history += it.history
             canUndo = history.isNotEmpty()
             checkDeadEnd()
+        }
+        // Until the start below has run, the gate may not know yet the levels 1.0.0 had opened.
+        val openBefore = maxOf(store.unlockedBeforePoints, saved?.level ?: 1)
+        unlocked = maxOf(unlocker.unlockedUpTo, openBefore)
+        freeLeft = unlocker.freeLeftToday()
+        startJob = viewModelScope.launch {
+            val opened = withContext(Dispatchers.IO) { unlocker.start(openBefore) }
+            refreshGate()
+            if (opened != null && unlock == null) unlock = UnlockPrompt.Opened(opened.first, opened.last, opened.balance)
         }
     }
 
     /** The level the big button on the home screen opens. */
-    val nextLevel: Int get() = loadingLevel ?: game?.takeIf { !it.won }?.level ?: unlocked
+    val nextLevel: Int
+        get() = loadingLevel ?: game?.takeIf { !it.won }?.level ?: Unlocker.firstUnfinished(completed, unlocked)
 
     val hasGameInProgress: Boolean get() = game?.let { !it.won } == true
 
     fun open(target: Screen) {
+        if (target == Screen.LEVELS) refreshGate()
         screen = target
     }
 
@@ -117,15 +176,89 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun continueGame() {
-        if (hasGameInProgress || loadingLevel != null) screen = Screen.GAME else startLevel(unlocked)
+        if (hasGameInProgress || loadingLevel != null) screen = Screen.GAME else requestLevel(nextLevel)
     }
 
     fun playLevel(level: Int) {
         val current = game
-        if (current != null && !current.won && current.level == level) screen = Screen.GAME else startLevel(level)
+        if (current != null && !current.won && current.level == level) screen = Screen.GAME else requestLevel(level)
     }
 
-    fun startLevel(level: Int) {
+    fun startNextLevel() = requestLevel((game?.level ?: 0) + 1)
+
+    /**
+     * Plays [level] if it is open. The first locked level opens with today's free allowance, or else, after a
+     * big Yes / No question, for one Sétapont point; nothing else opens.
+     */
+    private fun requestLevel(level: Int) {
+        if (unlockJob?.isActive == true || unlock != null) return
+        if (startJob.isCompleted && unlocker.isOpen(level)) {
+            startLevel(level)
+            return
+        }
+        unlockJob = viewModelScope.launch {
+            startJob.join()
+            if (unlocker.isOpen(level)) {
+                startLevel(level)
+                return@launch
+            }
+            if (level != unlocker.unlockedUpTo + 1) return@launch
+            if (unlocker.freeLeftToday() == 0) unlock = UnlockPrompt.Waiting // Sétapont may take a second
+            val access = withContext(Dispatchers.IO) { unlocker.access(level) }
+            refreshGate()
+            unlock = null
+            when (access) {
+                Access.Open -> startLevel(level)
+                Access.NotNext -> Unit
+                is Access.Free -> {
+                    startLevel(level)
+                    show(MessageKind.FREE_LEVEL, access.leftToday)
+                }
+                Access.NoMoreToday -> unlock = UnlockPrompt.NoMoreToday
+                is Access.NotEnoughPoints -> unlock = UnlockPrompt.NotEnoughPoints(access.stepsToNextPoint)
+                is Access.Ask -> unlock = UnlockPrompt.Ask(level, access.first, access.last, access.balance)
+            }
+        }
+    }
+
+    /** The player said yes: one point for the next levels. */
+    fun confirmUnlock() {
+        val ask = unlock as? UnlockPrompt.Ask ?: return
+        unlock = UnlockPrompt.Waiting
+        unlockJob = viewModelScope.launch {
+            val outcome = withContext(Dispatchers.IO) { unlocker.buy() }
+            refreshGate()
+            unlock = null
+            when (outcome) {
+                is Purchase.Opened -> if (unlocker.isOpen(ask.level)) {
+                    startLevel(ask.level)
+                    show(MessageKind.LEVELS_OPENED, outcome.first, outcome.last, outcome.balance)
+                } else {
+                    unlock = UnlockPrompt.Opened(outcome.first, outcome.last, outcome.balance)
+                }
+                Purchase.Failed -> {
+                    Log.w(TAG, "Sétapont refused the purchase as a bad request")
+                    unlock = UnlockPrompt.Failed(outcome)
+                }
+                else -> unlock = UnlockPrompt.Failed(outcome)
+            }
+        }
+    }
+
+    /** No, or the panel was read: nothing is spent. */
+    fun dismissUnlock() {
+        if (unlock != UnlockPrompt.Waiting) unlock = null
+    }
+
+    /** Opens Sétapont, if the genuine one is installed. */
+    fun setapontIntent(): Intent? = gate.openIntent()
+
+    private fun refreshGate() {
+        unlocked = unlocker.unlockedUpTo
+        freeLeft = unlocker.freeLeftToday()
+    }
+
+    private fun startLevel(level: Int) {
         levelJob?.cancel()
         hintJob?.cancel()
         checkJob?.cancel()
@@ -142,8 +275,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             persist()
         }
     }
-
-    fun startNextLevel() = startLevel((game?.level ?: 0) + 1)
 
     fun tap(bolt: Int) {
         val g = game ?: return
@@ -222,10 +353,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun completeLevel(level: Int) {
         completed = completed + level
         store.completed = completed
-        if (level + 1 > unlocked) {
-            unlocked = level + 1
-            store.unlocked = unlocked
-        }
     }
 
     fun undo() {
@@ -312,8 +439,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (message == shown) message = null
     }
 
-    private fun show(kind: MessageKind) {
-        message = Message(kind, ++serial)
+    private fun show(kind: MessageKind, vararg args: Int) {
+        message = Message(kind, ++serial, args.toList())
     }
 
     private fun persist() {
@@ -327,5 +454,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private companion object {
         const val MAX_HISTORY = SaveFormat.MAX_HISTORY
+        const val TAG = "NagyAnyaCsavar"
     }
 }

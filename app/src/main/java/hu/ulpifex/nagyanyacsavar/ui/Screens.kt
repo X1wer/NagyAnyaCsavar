@@ -48,6 +48,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -117,10 +118,20 @@ fun BoltPicture(nuts: List<Int>, symbols: Boolean, modifier: Modifier) {
 
 @Composable
 fun LevelsScreen(vm: AppViewModel) {
-    val count = maxOf(Levels.LISTED, vm.unlocked + 9).let { (it + 2) / 3 * 3 }
+    val count = maxOf(Levels.LISTED, vm.unlocked + 10).let { (it + 2) / 3 * 3 }
     val state = rememberLazyGridState(initialFirstVisibleItemIndex = (vm.nextLevel - 7).coerceAtLeast(0))
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
         ScreenHeader(stringResource(R.string.levels), vm::back)
+        Text(
+            if (vm.freeLeft > 0) pluralStringResource(R.plurals.levels_free_left, vm.freeLeft, vm.freeLeft)
+            else stringResource(R.string.levels_free_none),
+            color = LocalPalette.current.text,
+            fontSize = 21.sp,
+            lineHeight = 26.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 12.dp),
+        )
         LazyVerticalGrid(
             columns = GridCells.Fixed(3),
             state = state,
@@ -134,6 +145,8 @@ fun LevelsScreen(vm: AppViewModel) {
                 LevelCell(
                     level = level,
                     unlocked = level <= vm.unlocked,
+                    // The first locked level can be opened from here (free today, or for a Sétapont point).
+                    openable = level == vm.unlocked + 1,
                     done = level in vm.completed,
                     current = level == vm.nextLevel,
                     onClick = { vm.playLevel(level) },
@@ -144,7 +157,14 @@ fun LevelsScreen(vm: AppViewModel) {
 }
 
 @Composable
-private fun LevelCell(level: Int, unlocked: Boolean, done: Boolean, current: Boolean, onClick: () -> Unit) {
+private fun LevelCell(
+    level: Int,
+    unlocked: Boolean,
+    openable: Boolean,
+    done: Boolean,
+    current: Boolean,
+    onClick: () -> Unit,
+) {
     val p = LocalPalette.current
     val shape = RoundedCornerShape(18.dp)
     val background = when {
@@ -162,8 +182,20 @@ private fun LevelCell(level: Int, unlocked: Boolean, done: Boolean, current: Boo
             .aspectRatio(1f)
             .clip(shape)
             .background(background)
-            .border(if (current) 5.dp else 0.dp, if (current) p.text else Color.Transparent, shape)
-            .clickable(enabled = unlocked, role = Role.Button, onClick = onClick),
+            .border(
+                when {
+                    current -> 5.dp
+                    openable -> 4.dp
+                    else -> 0.dp
+                },
+                when {
+                    current -> p.text
+                    openable -> p.primary
+                    else -> Color.Transparent
+                },
+                shape,
+            )
+            .clickable(enabled = unlocked || openable, role = Role.Button, onClick = onClick),
     ) {
         Text(
             level.toString(),
@@ -180,7 +212,9 @@ private fun LevelCell(level: Int, unlocked: Boolean, done: Boolean, current: Boo
         }
         if (!unlocked) {
             Icon(
-                Icons.Filled.Lock, stringResource(R.string.level_locked), tint = foreground,
+                Icons.Filled.Lock,
+                stringResource(if (openable) R.string.level_openable else R.string.level_locked),
+                tint = foreground,
                 modifier = Modifier.align(Alignment.BottomCenter).padding(6.dp).size(24.dp),
             )
         }
@@ -364,6 +398,7 @@ fun HelpScreen(vm: AppViewModel) {
             HelpText(R.string.help_6)
             HelpText(R.string.help_7)
             HelpText(R.string.help_8)
+            HelpText(R.string.help_9)
             SectionTitle(stringResource(R.string.help_colors))
             NutStyles.all.forEachIndexed { color, style ->
                 Row(verticalAlignment = Alignment.CenterVertically) {

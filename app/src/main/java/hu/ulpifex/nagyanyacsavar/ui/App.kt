@@ -51,6 +51,7 @@ fun NagyAnyaCsavarApp(vm: AppViewModel = viewModel()) {
                     Screen.SETTINGS -> SettingsScreen(vm)
                     Screen.HELP -> HelpScreen(vm)
                 }
+                vm.unlock?.let { UnlockDialog(vm, it) }
             }
         }
     }

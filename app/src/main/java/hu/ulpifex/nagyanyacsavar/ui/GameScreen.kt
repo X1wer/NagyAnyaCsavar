@@ -54,6 +54,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -114,9 +115,14 @@ fun GameScreen(vm: AppViewModel) {
     }
 
     val message = vm.message
-    LaunchedEffect(message) {
-        if (message != null && message.kind != MessageKind.THINKING) {
-            delay(4500)
+    // The time runs only while the board is shown: a message set while the level is being dealt (a free new
+    // level, levels opened with a point) must not run out before it could be read.
+    val showingBoard = game != null
+    LaunchedEffect(message, showingBoard) {
+        if (message != null && showingBoard && message.kind != MessageKind.THINKING) {
+            // The longer news about new levels and points stays a while longer.
+            val unlockNews = message.kind == MessageKind.FREE_LEVEL || message.kind == MessageKind.LEVELS_OPENED
+            delay(if (unlockNews) 8000 else 4500)
             vm.clearMessage(message)
         }
     }
@@ -165,7 +171,7 @@ fun GameScreen(vm: AppViewModel) {
         }
         InfoLine(
             text = when {
-                message != null -> stringResource(message.kind.text)
+                message != null -> messageText(message)
                 won -> stringResource(R.string.info_won)
                 game.deadEnd -> stringResource(R.string.info_dead_end)
                 game.lifted != null -> stringResource(
@@ -212,21 +218,28 @@ fun GameScreen(vm: AppViewModel) {
     }
 }
 
-private val MessageKind.text: Int
-    get() = when (this) {
-        MessageKind.EMPTY_SOURCE -> R.string.msg_empty_source
-        MessageKind.SOURCE_DONE -> R.string.msg_source_done
-        MessageKind.TARGET_FULL -> R.string.msg_target_full
-        MessageKind.WRONG_COLOR -> R.string.msg_wrong_color
-        MessageKind.NOTHING_TO_UNDO -> R.string.msg_nothing_to_undo
-        MessageKind.THINKING -> R.string.msg_thinking
-        MessageKind.HINT -> R.string.msg_hint
-        MessageKind.HINT_LOST -> R.string.msg_hint_lost
-        MessageKind.HINT_UNKNOWN -> R.string.msg_hint_unknown
-        MessageKind.BOLT_DONE -> R.string.msg_bolt_done
-        MessageKind.RESTARTED -> R.string.msg_restarted
-        MessageKind.AT_START -> R.string.msg_at_start
+@Composable
+private fun messageText(m: Message): String = when (m.kind) {
+    MessageKind.EMPTY_SOURCE -> stringResource(R.string.msg_empty_source)
+    MessageKind.SOURCE_DONE -> stringResource(R.string.msg_source_done)
+    MessageKind.TARGET_FULL -> stringResource(R.string.msg_target_full)
+    MessageKind.WRONG_COLOR -> stringResource(R.string.msg_wrong_color)
+    MessageKind.NOTHING_TO_UNDO -> stringResource(R.string.msg_nothing_to_undo)
+    MessageKind.THINKING -> stringResource(R.string.msg_thinking)
+    MessageKind.HINT -> stringResource(R.string.msg_hint)
+    MessageKind.HINT_LOST -> stringResource(R.string.msg_hint_lost)
+    MessageKind.HINT_UNKNOWN -> stringResource(R.string.msg_hint_unknown)
+    MessageKind.BOLT_DONE -> stringResource(R.string.msg_bolt_done)
+    MessageKind.RESTARTED -> stringResource(R.string.msg_restarted)
+    MessageKind.AT_START -> stringResource(R.string.msg_at_start)
+    MessageKind.FREE_LEVEL -> {
+        val left = m.args.firstOrNull() ?: 0
+        if (left > 0) pluralStringResource(R.plurals.msg_free_level, left, left)
+        else stringResource(R.string.msg_free_level_last)
     }
+    MessageKind.LEVELS_OPENED ->
+        stringResource(R.string.unlock_opened, m.args[0], m.args[1]) + " " + pointsLeft(m.args[2])
+}
 
 /** Two lines under the top bar: how far the level is, or for a few seconds a message on a bright band. */
 @Composable
