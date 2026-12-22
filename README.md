@@ -35,9 +35,9 @@ A tele, egyszínű csavar kész, és zöld pipát kap.
 - **Vissza** (korlátlan), **Újra** (ez is visszavonható), **Súgó**: a megoldó felemeli a jó anyát, és villogó
   nyíllal mutatja, hová tedd. Mind ingyenes.
 - **Új szintek sétával (1.1.0-tól):** az első 10 szint nyitva van, utána naponta 2 új szint ingyen nyílik.
-  Továbbiakat a [Sétapont](https://github.com/X1wer/Setapont) lépésszámláló pontjaival lehet megnyitni:
+  Továbbiakat a [Sétappont](https://github.com/X1wer/Setapont) lépésszámláló pontjaival lehet megnyitni:
   1000 lépés = 1 pont, 1 pont = a következő 10 szint. Pontot a játék csak egy nagy Igen/Nem kérdés után használ
-  fel; Sétapont nélkül csak a napi 2 ingyenes szint nyílik. A már elért szintek nyitva maradnak, a kész szinteket
+  fel; Sétappont nélkül csak a napi 2 ingyenes szint nyílik. A már elért szintek nyitva maradnak, a kész szinteket
   bármikor ingyen újra lehet játszani.
 - **Zsákutca-jelzés:** minden lépés után a háttérben megnézi, kirakható-e még a szint; ha nem, szól, hogy lépj
   vissza.
@@ -50,13 +50,14 @@ A tele, egyszínű csavar kész, és zöld pipát kap.
 - Magyar és angol felület (a telefon nyelvét követi; Android 13-tól az alkalmazás nyelve külön is
   beállítható).
 - Teljesen offline: nincs internet-hozzáférés, reklám, analitika, fiók vagy engedélykérés. Csak az ugyanazon a
-  telefonon lévő Sétaponttal beszél: lekérdezi a pontegyenleget, és jóváhagyás után 1 pontot elkölt. Lépésszámot
+  telefonon lévő Sétapponttal beszél: lekérdezi a pontegyenleget, és jóváhagyás után 1 pontot elkölt. Lépésszámot
   vagy előzményt nem lát; a két app kölcsönösen ellenőrzi egymás aláíró tanúsítványát.
 
 ## Követelmények
 
 Android 7.0 (API 24) vagy újabb. Álló helyzetben fut. Kipróbálva Android 9 és Android 17 emulátoron. A napi
-2 ingyenes szinten túli szintekhez a Sétapont 1.0.0 vagy újabb kell ugyanazon a telefonon.
+2 ingyenes szinten túli szintekhez a Sétappont (az 1.0.0-ban még Sétapont) 1.0.0 vagy újabb kell ugyanazon a
+telefonon.
 
 ## Telepítés
 
@@ -75,10 +76,10 @@ Az aláíró tanúsítvány SHA-256 ujjlenyomata:
 
 - JDK 21 (pl. az Android Studio beépített JBR-je), Android SDK 37.
 - Tesztek és debug APK: `./gradlew testDebugUnitTest assembleDebug`
-- A Sétapont-pontok emulátoros tesztje (a Sétapont **debug** buildjével ugyanazon az emulátoron):
+- A Sétappont-pontok emulátoros tesztje (a Sétappont **debug** buildjével ugyanazon az emulátoron):
   `./gradlew assembleDebugAndroidTest`, a két APK telepítése után
   `adb shell am instrument -w -e class hu.ulpifex.nagyanyacsavar.SetapontPointsTest hu.ulpifex.nagyanyacsavar.test/androidx.test.runner.AndroidJUnitRunner`
-  (a teszt elkölti az emulátor Sétapont-pontjait).
+  (a teszt elkölti az emulátor Sétappont-pontjait).
 - Release APK: `./gradlew assembleRelease` – aláírás csak a `RELEASE_KEYSTORE_FILE`,
   `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD` környezeti változókkal,
   ezek nélkül aláíratlan APK készül.
@@ -93,8 +94,8 @@ Az aláíró tanúsítvány SHA-256 ujjlenyomata:
 - `ui/` – Jetpack Compose: a tábla elrendezése (`BoardGeometry.kt`) és rajzolása (`BoardView.kt`), az anyák és a
   jelek (`NutArt.kt`), a képernyők.
 - `data/` – beállítások és mentés (`Store.kt`); a szintek megnyitásának szabályai (`Unlocker.kt`, JVM-tesztekkel)
-  és a Sétapont-kapcsolat (`SetapontGate.kt`).
-- `hu/ulpifex/setapont/client/SetapontClient.kt` – a Sétapont repójából változatlanul átvett kliens (a
+  és a Sétappont-kapcsolat (`SetapontGate.kt`).
+- `hu/ulpifex/setapont/client/SetapontClient.kt` – a Sétappont repójából változatlanul átvett kliens (a
   pontszolgáltató hívása az aláírás ellenőrzésével, a napi ingyenes szintek, a kétszeres levonás nélküli
   vásárlás).
 - Minden grafika kódból rajzolva, a hangok szintetizálva (`tools/make_sounds.py`); külső kép, hang vagy pálya

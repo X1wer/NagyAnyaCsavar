@@ -41,13 +41,13 @@
     <string name="level_locked">zárolva</string>
     <string name="level_done">kész</string>
 
-    <!-- New levels: two free ones a day, beyond that Sétapont (the step counter) points. -->
+    <!-- New levels: two free ones a day, beyond that Sétappont (the step counter) points. -->
     <string name="level_openable">zárolva, koppints a megnyitásához</string>
     <plurals name="levels_free_left">
         <item quantity="one">Ma még %d új szint nyitható ingyen.</item>
         <item quantity="other">Ma még %d új szint nyitható ingyen.</item>
     </plurals>
-    <string name="levels_free_none">Mára elfogytak az ingyenes új szintek. Továbbiak a Sétapont pontjaival nyílnak.</string>
+    <string name="levels_free_none">Mára elfogytak az ingyenes új szintek. Továbbiak a Sétappont pontjaival nyílnak.</string>
     <plurals name="msg_free_level">
         <item quantity="one">Ingyenes új szint. Ma még %d ingyenes szinted van.</item>
         <item quantity="other">Ingyenes új szint. Ma még %d ingyenes szinted van.</item>
@@ -66,22 +66,22 @@
     <string name="unlock_no">Nem</string>
     <string name="unlock_ok">Rendben</string>
     <string name="unlock_no_more_today">Mára elfogytak az ingyenes szintek. Holnap újra lesz %1$d.</string>
-    <string name="unlock_setapont_hint">A Sétapont lépésszámlálóval sétálva továbbiakat nyithatsz.</string>
+    <string name="unlock_setapont_hint">A Sétappont lépésszámlálóval sétálva továbbiakat nyithatsz.</string>
     <string name="unlock_replay">Addig a kész szinteket bármikor újra játszhatod.</string>
     <string name="unlock_not_enough">Nincs elég pontod.</string>
     <plurals name="unlock_steps_to_next">
         <item quantity="one">Még %1$s lépés kell a következő ponthoz.</item>
         <item quantity="other">Még %1$s lépés kell a következő ponthoz.</item>
     </plurals>
-    <string name="unlock_open_setapont">Sétapont megnyitása</string>
+    <string name="unlock_open_setapont">Sétappont megnyitása</string>
     <string name="unlock_opened">Megnyílt a %1$d–%2$d. szint.</string>
     <plurals name="unlock_points_left">
         <item quantity="one">Maradt %d pontod.</item>
         <item quantity="other">Maradt %d pontod.</item>
     </plurals>
     <string name="unlock_points_none">Több pontod most nincs.</string>
-    <string name="unlock_unavailable">A Sétapont most nem érhető el.</string>
-    <string name="unlock_try_later">A Sétapont most nem érhető el. Próbáld újra egy kicsit később.</string>
+    <string name="unlock_unavailable">A Sétappont most nem érhető el.</string>
+    <string name="unlock_try_later">A Sétappont most nem érhető el. Próbáld újra egy kicsit később.</string>
     <string name="unlock_failed">Ez most nem sikerült. Próbáld újra később.</string>
 
     <string name="size_title">Betűk és gombok mérete</string>
@@ -107,7 +107,7 @@
     <string name="help_6">Vissza: visszavonja az utolsó lépést, akárhányszor. Újra: elölről kezdi a szintet, de ezt is vissza lehet vonni. Súgó: felemeli a jó anyát, és villogó nyíllal megmutatja, hová tedd.</string>
     <string name="help_7">Ha egy állásból már nem lehet kirakni a szintet, a játék szól. Ilyenkor lépj vissza. Minden szint megoldható, nincs időkorlát, és a játék megjegyzi, hol tartasz.</string>
     <string name="help_8">A 35. szinttől minden ötödik szint szűkös: csak egy üres csavar van. Ott érdemes előre gondolkodni, de a Vissza gomb ott is segít.</string>
-    <string name="help_9">Az első 10 szint nyitva van. Utána naponta 2 új szintet ingyen megnyithatsz. Továbbiakat a Sétapont lépésszámlálóval: sétálás közben pontokat gyűjtesz, és egy pont a következő 10 szintet nyitja meg. A játék mindig megkérdezi, mielőtt pontot használna. A kész szinteket bármikor ingyen újra játszhatod.</string>
+    <string name="help_9">Az első 10 szint nyitva van. Utána naponta 2 új szintet ingyen megnyithatsz. Továbbiakat a Sétappont lépésszámlálóval: sétálás közben pontokat gyűjtesz, és egy pont a következő 10 szintet nyitja meg. A játék mindig megkérdezi, mielőtt pontot használna. A kész szinteket bármikor ingyen újra játszhatod.</string>
     <string name="help_colors">Színek és jelek</string>
 
     <string name="bolt_desc">%1$d. csavar, alulról felfelé: %2$s</string>

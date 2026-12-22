@@ -41,7 +41,7 @@
     <string name="level_locked">locked</string>
     <string name="level_done">done</string>
 
-    <!-- New levels: two free ones a day, beyond that Walk Points (Sétapont, the step counter) points. -->
+    <!-- New levels: two free ones a day, beyond that Walk Points (Sétappont, the step counter) points. -->
     <string name="level_openable">locked, tap to open it</string>
     <plurals name="levels_free_left">
         <item quantity="one">Today %d more new level can be opened for free.</item>

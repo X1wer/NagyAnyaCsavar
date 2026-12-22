@@ -1,6 +1,8 @@
 package hu.ulpifex.nagyanyacsavar
 
 import android.content.Context
+import android.os.SystemClock
+import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import hu.ulpifex.nagyanyacsavar.data.Access
@@ -10,6 +12,7 @@ import hu.ulpifex.nagyanyacsavar.data.Unlocker
 import hu.ulpifex.setapont.client.SetapontClient
 import hu.ulpifex.setapont.client.SetapontClient.Result
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -108,6 +111,13 @@ class SetapontPointsTest {
         try {
             // Sétapont is away (for example being updated) at the next start and at the next Yes.
             shell("pm disable-user --user 0 ${SetapontClient.PACKAGE}")
+            // Let the old process really end: enabling it within milliseconds can leave Android 17's emulator with a
+            // process that is never started again (until the app is opened by hand). No real update is that quick.
+            val gone = SystemClock.elapsedRealtime() + 10_000
+            while (shell("pidof ${SetapontClient.PACKAGE}").isNotBlank() && SystemClock.elapsedRealtime() < gone) {
+                SystemClock.sleep(100)
+            }
+            SystemClock.sleep(500)
             val restarted = Unlocker(SetapontGate(context, prefsName))
             assertNull(restarted.start(80))
             assertEquals(80, restarted.unlockedUpTo)
@@ -116,9 +126,23 @@ class SetapontPointsTest {
         } finally {
             shell("pm enable ${SetapontClient.PACKAGE}")
         }
-        // Back again: the booked purchase opens its levels, and no second point is taken.
-        val back = Unlocker(SetapontGate(context, prefsName))
-        assertEquals(Purchase.Opened(81, 90, 0), back.start(80))
+        // Back again: the booked purchase opens its levels, and no second point is taken. Its process may still be
+        // coming up: until there is a definite answer, the purchase must stay pending, at every try.
+        val gate = SetapontGate(context, prefsName)
+        val back = Unlocker(gate)
+        var opened: Purchase.Opened? = null
+        val giveUp = SystemClock.elapsedRealtime() + 60_000
+        while (opened == null && SystemClock.elapsedRealtime() < giveUp) {
+            assertTrue("the booked purchase was forgotten", gate.hasPendingPurchase)
+            assertEquals(80, back.unlockedUpTo)
+            opened = back.start(80)
+            if (opened == null) {
+                Log.i("SetapontPointsTest", "Sétapont not ready yet, still pending: ${gate.hasPendingPurchase}")
+                SystemClock.sleep(500)
+            }
+        }
+        assertEquals(Purchase.Opened(81, 90, 0), opened)
+        assertFalse(gate.hasPendingPurchase)
         assertEquals(90, back.unlockedUpTo)
         assertEquals(0, balance())
     }

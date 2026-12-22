@@ -34,9 +34,9 @@ tick.
 - **Undo** (unlimited), **Restart** (can be undone too), **Hint**: the solver lifts the right nut and shows with a
   flashing arrow where it goes. All of them free.
 - **New levels by walking (from 1.1.0):** the first 10 levels are open, and every day 2 new ones open for free.
-  More open with the points of the [Sétapont](https://github.com/X1wer/Setapont) (Walk Points) step counter:
+  More open with the points of the [Sétappont](https://github.com/X1wer/Setapont) (Walk Points) step counter:
   1000 steps = 1 point, 1 point = the next 10 levels. The game spends a point only after a big Yes / No question;
-  without Sétapont only the 2 free levels a day open. The levels already reached stay open, and finished levels
+  without Sétappont only the 2 free levels a day open. The levels already reached stay open, and finished levels
   can always be played again for free.
 - **Dead-end warning:** after every move the game checks in the background whether the level can still be
   solved, and if not, it says so and suggests going back.
@@ -48,14 +48,14 @@ tick.
 - Saves after every move and continues where it was left. The screen does not go dark during a level.
 - Hungarian and English interface (follows the phone's language; from Android 13 the app's language can also be
   set on its own).
-- Fully offline: no internet access, ads, analytics, accounts or permission requests. It talks only to Sétapont
+- Fully offline: no internet access, ads, analytics, accounts or permission requests. It talks only to Sétappont
   on the same phone: it asks for the points balance and, after a yes, spends one point. It sees no step counts or
   history; the two apps check each other's signing certificate.
 
 ## Requirements
 
 Android 7.0 (API 24) or newer. Portrait only. Tested on Android 9 and Android 17 emulators. Levels beyond the 2
-free ones a day need Sétapont 1.0.0 or newer on the same phone.
+free ones a day need Sétappont (called Sétapont in 1.0.0) 1.0.0 or newer on the same phone.
 
 ## Installing
 
@@ -73,10 +73,10 @@ The SHA-256 fingerprint of the signing certificate:
 
 - JDK 21 (for example Android Studio's bundled JBR), Android SDK 37.
 - Tests and debug APK: `./gradlew testDebugUnitTest assembleDebug`
-- The emulator test of the Sétapont points (with Sétapont's **debug** build on the same emulator):
+- The emulator test of the Sétappont points (with Sétappont's **debug** build on the same emulator):
   `./gradlew assembleDebugAndroidTest`, then after installing both APKs
   `adb shell am instrument -w -e class hu.ulpifex.nagyanyacsavar.SetapontPointsTest hu.ulpifex.nagyanyacsavar.test/androidx.test.runner.AndroidJUnitRunner`
-  (the test spends the emulator's Sétapont points).
+  (the test spends the emulator's Sétappont points).
 - Release APK: `./gradlew assembleRelease` – signed only through the `RELEASE_KEYSTORE_FILE`,
   `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD` environment variables;
   without them the APK stays unsigned.
@@ -90,8 +90,8 @@ The SHA-256 fingerprint of the signing certificate:
 - `ui/` – Jetpack Compose: the board's layout (`BoardGeometry.kt`) and drawing (`BoardView.kt`), the nuts and
   symbols (`NutArt.kt`), the screens.
 - `data/` – settings and saving (`Store.kt`); the rules of opening levels (`Unlocker.kt`, with JVM tests) and the
-  link to Sétapont (`SetapontGate.kt`).
-- `hu/ulpifex/setapont/client/SetapontClient.kt` – the client taken unchanged from the Sétapont repository (calls
+  link to Sétappont (`SetapontGate.kt`).
+- `hu/ulpifex/setapont/client/SetapontClient.kt` – the client taken unchanged from the Sétappont repository (calls
   the points provider after checking its signature, the free levels of the day, purchases never charged twice).
 - All graphics are drawn in code and the sounds are synthesised (`tools/make_sounds.py`); no outside images,
   sounds or levels are included.
