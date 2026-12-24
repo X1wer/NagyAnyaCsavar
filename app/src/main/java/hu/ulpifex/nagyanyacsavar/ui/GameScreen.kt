@@ -20,13 +20,13 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PlayArrow
@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
@@ -63,6 +64,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import hu.ulpifex.nagyanyacsavar.R
 import kotlinx.coroutines.delay
@@ -219,7 +221,7 @@ fun GameScreen(vm: AppViewModel) {
 }
 
 @Composable
-private fun messageText(m: Message): String = when (m.kind) {
+internal fun messageText(m: Message): String = when (m.kind) {
     MessageKind.EMPTY_SOURCE -> stringResource(R.string.msg_empty_source)
     MessageKind.SOURCE_DONE -> stringResource(R.string.msg_source_done)
     MessageKind.TARGET_FULL -> stringResource(R.string.msg_target_full)
@@ -241,30 +243,42 @@ private fun messageText(m: Message): String = when (m.kind) {
         stringResource(R.string.unlock_opened, m.args[0], m.args[1]) + " " + pointsLeft(m.args[2])
 }
 
-/** Two lines under the top bar: how far the level is, or for a few seconds a message on a bright band. */
+/**
+ * The lines under the top bar: how far the level is, or for a few seconds a message on a bright band. Always as
+ * tall as its longest text: the board gets the rest of the screen, and it must not be laid out anew (the bolts
+ * jumping from two rows to one) just because a longer text appears. With very large letters the longest texts are
+ * drawn a little smaller, so that their end is not cut off.
+ */
 @Composable
-private fun InfoLine(text: String, highlighted: Boolean) {
+internal fun InfoLine(text: String, highlighted: Boolean) {
     val p = LocalPalette.current
+    val textHeight = with(LocalDensity.current) { INFO_FONT_SIZE.toDp() } * (INFO_LINE_HEIGHT * INFO_LINES)
     Box(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = 68.dp)
+            .height(textHeight + 8.dp)
             .background(if (highlighted) p.primary else Color.Transparent)
-            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .padding(horizontal = 12.dp, vertical = 2.dp)
             .semantics { liveRegion = LiveRegionMode.Polite },
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text,
             color = if (highlighted) p.onPrimary else p.text,
-            fontSize = 21.sp,
-            lineHeight = 25.sp,
+            autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = INFO_FONT_SIZE, stepSize = 1.sp),
+            lineHeight = INFO_LINE_HEIGHT.em,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
-            maxLines = 3,
+            maxLines = INFO_LINES,
         )
     }
 }
+
+private const val INFO_LINES = 3
+private val INFO_FONT_SIZE = 21.sp
+
+/** Relative to the letters: Android enlarges large letters less than small ones, so a height in sp would differ. */
+private const val INFO_LINE_HEIGHT = 1.2f
 
 @Composable
 private fun ActionButton(

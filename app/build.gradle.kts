@@ -17,8 +17,8 @@ android {
         // Android 7.0: grandparents' phones are often older ones.
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.1.1"
+        versionCode = 4
+        versionName = "1.1.2"
         // The emulator tests of the Sétapont points (they need Sétapont's debug build on the same emulator).
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

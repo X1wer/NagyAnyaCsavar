@@ -80,6 +80,8 @@ Az aláíró tanúsítvány SHA-256 ujjlenyomata:
   `./gradlew assembleDebugAndroidTest`, a két APK telepítése után
   `adb shell am instrument -w -e class hu.ulpifex.nagyanyacsavar.SetapontPointsTest hu.ulpifex.nagyanyacsavar.test/androidx.test.runner.AndroidJUnitRunner`
   (a teszt elkölti az emulátor Sétappont-pontjait).
+- A pálya elrendezésének emulátoros tesztje (a csavarok játék közben nem mozdulhatnak el, több képernyő- és
+  betűméreten): ugyanígy, `hu.ulpifex.nagyanyacsavar.BoardStaysPutTest`; Sétappont nem kell hozzá.
 - Release APK: `./gradlew assembleRelease` – aláírás csak a `RELEASE_KEYSTORE_FILE`,
   `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD` környezeti változókkal,
   ezek nélkül aláíratlan APK készül.

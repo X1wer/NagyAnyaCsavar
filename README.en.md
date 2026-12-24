@@ -77,6 +77,8 @@ The SHA-256 fingerprint of the signing certificate:
   `./gradlew assembleDebugAndroidTest`, then after installing both APKs
   `adb shell am instrument -w -e class hu.ulpifex.nagyanyacsavar.SetapontPointsTest hu.ulpifex.nagyanyacsavar.test/androidx.test.runner.AndroidJUnitRunner`
   (the test spends the emulator's Sétappont points).
+- The emulator test of the board's layout (the bolts must not move during play, on several screen and text sizes):
+  the same way, `hu.ulpifex.nagyanyacsavar.BoardStaysPutTest`; it does not need Sétappont.
 - Release APK: `./gradlew assembleRelease` – signed only through the `RELEASE_KEYSTORE_FILE`,
   `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD` environment variables;
   without them the APK stays unsigned.
